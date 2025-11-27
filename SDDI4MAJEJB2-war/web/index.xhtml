@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Liste des Clients</title>
+        <h:outputStylesheet name="css/style.css" />
+    </h:head>
+    <h:body>
+        <f:view>
+            <h:form>
+                <center>
+                    <h1>Gestion des Clients</h1>
+                    <h:commandButton value="Nouveau Client" action="#{beaClient.prepareCreate()}" styleClass="btn btn-primary"/>
+                    
+                    <h:dataTable value="#{beaClient.findAll()}" var="item" styleClass="data-table">
+                    
+                        <h:column>
+                            <f:facet name="header">Code</f:facet>
+                            <h:outputText value="#{item.id}"/>
+                        </h:column>
+                        
+                        <h:column>
+                            <f:facet name="header">Nom</f:facet>
+                            <h:outputText value="#{item.nom}"/>
+                        </h:column>
+                        
+                        <h:column>
+                            <f:facet name="header">Débit</f:facet>
+                            <h:outputText value="#{item.db}"/>
+                        </h:column>
+                        
+                        <h:column>
+                            <f:facet name="header">Crédit</f:facet>
+                            <h:outputText value="#{item.cr}"/>
+                        </h:column>
+                        
+                        <h:column>
+                            <f:facet name="header">Actions</f:facet>
+                            <h:commandButton action="#{beaClient.prepareUpdate(item)}" value="Modifier" styleClass="btn btn-edit"/>
+                            <h:commandButton action="#{beaClient.delete(item)}" value="Supprimer" styleClass="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce client ?')"/>
+                        </h:column>
+                        
+                    </h:dataTable>
+                </center>
+            </h:form>
+        </f:view>
+    </h:body>
+</html>
+

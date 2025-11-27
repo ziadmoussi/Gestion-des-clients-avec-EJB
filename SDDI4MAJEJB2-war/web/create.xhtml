@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Ajouter un Client</title>
+        <h:outputStylesheet name="css/style.css" />
+    </h:head>
+    <h:body>
+        <div class="form-container">
+            <h:form>
+                <h3>Nouveau Client</h3>
+                <h:panelGrid columns="2">
+                    <h:outputText value="Nom"/>
+                    <h:inputText value="#{beaClient.p.nom}" required="true" requiredMessage="Le nom est obligatoire."/>
+
+                    <h:outputText value="Débit"/>
+                    <h:inputText value="#{beaClient.p.db}" required="true" requiredMessage="Le débit est obligatoire."/>
+
+                    <h:outputText value="Crédit"/>
+                    <h:inputText value="#{beaClient.p.cr}" required="true" requiredMessage="Le crédit est obligatoire."/>
+
+                    <h:commandButton value="Ajouter" action="#{beaClient.ajout()}" styleClass="btn btn-primary"/>
+                    <h:link value="Annuler" outcome="index" styleClass="btn btn-danger" />
+                </h:panelGrid>
+                <h:messages style="color:red;" />
+            </h:form>
+        </div>
+    </h:body>
+</html>
+
